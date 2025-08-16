@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Cards with Smooth Accordion</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            font-family: 'Boomboom', Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .cards-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .cards-item {
+            position: relative;
+            max-width: 325px;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.137);
+            padding: 20px;
+            background-color: white;
+            overflow: visible;
+        }
+.cards-item-border-zero{
+    position: relative;
+            max-width: 325px;
+            width: 100%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.137);
+            padding: 20px;
+            background-color: white;
+            overflow: visible;
+}
+.cards-item-border-zero video{
+    border-radius: 0 !important;
+}
+.cards-item-border-zero .card-video{
+    border-radius: 0 !important;
+}
+.cards-item-border-zero .accordion-content{
+    border-radius: 0 !important;
+}
+        .card-video {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .card-video video {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+        }
+
+        .card-video video::-webkit-media-controls {
+            display: none;
+        }
+
+        .card-video.show-controls video::-webkit-media-controls {
+            display: flex !important;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0 5px;
+        }
+
+        .card-description {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .accordion-trigger {
+            background-color: #0066cc;
+            padding: 10px 15px;
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        .accordion-trigger.open {
+        background-color: #cc0000;
+        }
+
+        .accordion-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            opacity: 0;
+            max-height: 0;
+            transition: opacity 0.3s ease, max-height 0.5s ease;
+            z-index: 10;
+            padding: 0 20px;
+        }
+
+        .accordion-content.open {
+            opacity: 1;
+            max-height: 500px;
+            padding: 20px;
+            transition: opacity 0.4s ease, max-height 0.6s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+            <h2>Скугленные углы</h2>
+        <div class="cards-wrapper-flexbox">
+            <div class="cards-list">
+                <div class="cards-item">
+                    <div class="card-video">
+                        <video class="my-video" width="100%" height="auto" autoplay muted>
+                            <source src="video1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="card-text">
+                        <div class="card-title">Пример заголовка 1</div>
+                        <div class="card-description">Краткое описание</div>
+                        <div class="accordion-wrapper">
+                            <div class="accordion-trigger">Подробнее</div>
+                            <div class="accordion-content">
+                                <p>Подробное описание: Далеко-далеко за словесными горами в стране гласных и согласных
+                                    живут рыбные тексты. Решила злых вскоре, своего пор запятых гор семь имеет
+                                    предупредила!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cards-item">
+                    <div class="card-video">
+                        <video class="my-video" width="100%" height="auto" autoplay muted>
+                            <source src="video1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="card-text">
+                        <div class="card-title">Пример заголовка 2</div>
+                        <div class="card-description">Краткое описание</div>
+                        <div class="accordion-wrapper">
+                            <div class="accordion-trigger">Подробнее</div>
+                            <div class="accordion-content">
+                                <p>Подробное описание: Далеко-далеко за словесными горами в стране гласных и согласных
+                                    живут рыбные тексты. Решила злых вскоре, своего пор запятых гор семь имеет
+                                    предупредила!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cards-item">
+                    <div class="card-video">
+                        <video class="my-video" width="100%" height="auto" autoplay muted>
+                            <source src="video1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="card-text">
+                        <div class="card-title">Пример заголовка 3</div>
+                        <div class="card-description">Краткое описание</div>
+                        <div class="accordion-wrapper">
+                            <div class="accordion-trigger">Подробнее</div>
+                            <div class="accordion-content">
+                                <p>Подробное описание: Далеко-далеко за словесными горами в стране гласных и согласных
+                                    живут рыбные тексты. Решила злых вскоре, своего пор запятых гор семь имеет
+                                    предупредила!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div class="container">
+                <h2>Без скругленных углов</h2>
+        <div class="cards-wrapper-flexbox">
+            <div class="cards-list">
+                <div class="cards-item-border-zero">
+                    <div class="card-video">
+                        <video class="my-video" width="100%" height="auto" autoplay muted>
+                            <source src="video1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="card-text">
+                        <div class="card-title">Пример заголовка 1</div>
+                        <div class="card-description">Краткое описание</div>
+                        <div class="accordion-wrapper">
+                            <div class="accordion-trigger">Подробнее</div>
+                            <div class="accordion-content">
+                                <p>Подробное описание: Далеко-далеко за словесными горами в стране гласных и согласных
+                                    живут рыбные тексты. Решила злых вскоре, своего пор запятых гор семь имеет
+                                    предупредила!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cards-item-border-zero">
+                    <div class="card-video">
+                        <video class="my-video" width="100%" height="auto" autoplay muted>
+                            <source src="video1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="card-text">
+                        <div class="card-title">Пример заголовка 2</div>
+                        <div class="card-description">Краткое описание</div>
+                        <div class="accordion-wrapper">
+                            <div class="accordion-trigger">Подробнее</div>
+                            <div class="accordion-content">
+                                <p>Подробное описание: Далеко-далеко за словесными горами в стране гласных и согласных
+                                    живут рыбные тексты. Решила злых вскоре, своего пор запятых гор семь имеет
+                                    предупредила!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cards-item-border-zero">
+                    <div class="card-video">
+                        <video class="my-video" width="100%" height="auto" autoplay muted>
+                            <source src="video1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="card-text">
+                        <div class="card-title">Пример заголовка 3</div>
+                        <div class="card-description">Краткое описание</div>
+                        <div class="accordion-wrapper">
+                            <div class="accordion-trigger">Подробнее</div>
+                            <div class="accordion-content">
+                                <p>Подробное описание: Далеко-далеко за словесными горами в стране гласных и согласных
+                                    живут рыбные тексты. Решила злых вскоре, своего пор запятых гор семь имеет
+                                    предупредила!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+         document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+        trigger.addEventListener('click', function (e) {
+            e.stopPropagation(); // Не дадим закрыться при клике на кнопку
+
+            const content = this.nextElementSibling;
+            const isCurrentlyOpen = content.classList.contains('open');
+
+            // Закрываем ВСЕ аккордеоны и сбрасываем кнопки
+            document.querySelectorAll('.accordion-content').forEach(item => {
+                item.classList.remove('open');
+                const triggerBtn = item.previousElementSibling;
+                if (triggerBtn) {
+                    triggerBtn.textContent = 'Подробнее';
+                    triggerBtn.classList.remove('open'); // Убираем красный цвет у всех
+                }
+            });
+
+            // Открываем только текущий, если он был закрыт
+            if (!isCurrentlyOpen) {
+                content.classList.add('open');
+                this.textContent = 'Скрыть';
+                this.classList.add('open'); // Красная кнопка
+            }
+        });
+    });
+
+    // Закрытие при клике вне
+    document.addEventListener('click', function (e) {
+        const isInside = e.target.closest('.accordion-trigger') || e.target.closest('.accordion-content');
+        if (!isInside) {
+            document.querySelectorAll('.accordion-content').forEach(item => {
+                if (item.classList.contains('open')) {
+                    item.classList.remove('open');
+                    const triggerBtn = item.previousElementSibling;
+                    if (triggerBtn) {
+                        triggerBtn.textContent = 'Подробнее';
+                        triggerBtn.classList.remove('open'); // Убираем красный цвет
+                    }
+                }
+            });
+        }
+    });
+    </script>
+</body>
+
+</html>
